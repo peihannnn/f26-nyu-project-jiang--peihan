@@ -44,8 +44,39 @@
           <fieldset class="plan-fieldset duration-fieldset">
             <legend><span>01</span><span data-copy="plan.timeQuestion"></span></legend>
             <div class="duration-options" role="radiogroup">
-              <button type="button" role="radio" data-duration="60"><span class="duration-route-photo duration-route-photo--60" aria-hidden="true"></span><span class="duration-time"><strong>60</strong><span data-copy="plan.minute"></span></span><span class="duration-route-name" data-copy="plan.route60Name"></span><span class="duration-route-detail" data-copy="plan.route60Detail"></span></button>
-              <button type="button" role="radio" data-duration="90"><span class="duration-route-photo duration-route-photo--90" aria-hidden="true"></span><span class="duration-time"><strong>90</strong><span data-copy="plan.minute"></span></span><span class="duration-route-name" data-copy="plan.route90Name"></span><span class="duration-route-detail" data-copy="plan.route90Detail"></span></button>
+              
+<button type="button" role="radio" data-duration="60">
+  <img
+    class="duration-route-photo duration-route-photo--60"
+    src="./images/route-2h.png"
+    alt="Essential route illustration"
+  >
+  <span class="duration-time">
+    <strong>2</strong>
+    <span data-copy="plan.minute"></span>
+  </span>
+  <span class="duration-route-name"
+        data-copy="plan.route60Name"></span>
+  <span class="duration-route-detail"
+        data-copy="plan.route60Detail"></span>
+</button>
+
+<button type="button" role="radio" data-duration="90">
+  <img
+    class="duration-route-photo duration-route-photo--90"
+    src="./images/route-3h.png"
+    alt="Extended route illustration"
+  >
+  <span class="duration-time">
+    <strong>3</strong>
+    <span data-copy="plan.minute"></span>
+  </span>
+  <span class="duration-route-name"
+        data-copy="plan.route90Name"></span>
+  <span class="duration-route-detail"
+        data-copy="plan.route90Detail"></span>
+</button>
+
             </div>
           </fieldset>
           <button class="continue-button" type="submit"><span data-copy="plan.continue"></span><svg aria-hidden="true" viewBox="0 0 32 24"><path d="M2 12h25M18 3l9 9-9 9"></path></svg></button>
