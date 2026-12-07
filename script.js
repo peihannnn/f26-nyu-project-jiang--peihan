@@ -28,10 +28,12 @@ const copy = {
     },
 
     preparation: {
+      searchPlaceholder: 'Search stops...',
+      noResults: 'No matching stops found.',
       eyebrow: '03 / YOUR ROUTE',
       title: 'Your Route Preview',
       description: 'A clear path through Chengde, shaped around your available time.',
-      prototype: 'PROTOTYPE PREVIEW',
+      prototype: 'SUGGESTED STOPS',
       steps: [
         'Based on available time',
         'Balanced scenic and cultural stops',
@@ -71,10 +73,12 @@ const copy = {
     },
 
     preparation: {
+      searchPlaceholder: '搜索景点...',
+      noResults: '未找到匹配的景点。',
       eyebrow: '03 / 您的路线',
       title: '您的路线预览',
       description: '根据您的游览时间，清晰探索承德山水与文化。',
-      prototype: '原型预览',
+      prototype: '推荐景点',
       steps: [
         '根据可用时间推荐',
         '平衡山水与文化景点',
@@ -125,6 +129,7 @@ const state = {
   language: 'en',
   page: 'welcome',
   duration: 60,
+  search: '',
 };
 
 // TRANSLATION
@@ -197,7 +202,9 @@ function updateRouteCards() {
 function render() {
   const content = copy[state.language];
   const isEnglish = state.language === 'en';
-
+  document.querySelector('#stop-search').placeholder = content.preparation.searchPlaceholder;
+  document.querySelector('#stop-search').setAttribute('aria-label', content.preparation.searchPlaceholder);
+  document.querySelector('#no-results').textContent = content.preparation.noResults;
   document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
 
   document.querySelectorAll('[data-copy]').forEach((element) => {
@@ -271,14 +278,23 @@ function render() {
 const routeSteps = document.querySelector('#route-steps');
 routeSteps.replaceChildren();
 
-routes[state.duration].attractions.forEach((stop, index) => {
+const query = state.search.trim().toLowerCase();
+
+const matchingStops = routes[state.duration].attractions.filter((stop) => {
+  return stop.en.toLowerCase().includes(query) || stop.zh.includes(query);
+});
+
+document.querySelector('#no-results').hidden = matchingStops.length !== 0;
+
+matchingStops.forEach((stop, index) => {
   const item = document.createElement('li');
   const number = document.createElement('span');
   const label = document.createElement('span');
 
   number.className = 'route-step-number';
   number.setAttribute('aria-hidden', 'true');
-  number.textContent = String(index + 1).padStart(2, '0');
+  const originalIndex = routes[state.duration].attractions.indexOf(stop);
+  number.textContent = String(originalIndex + 1).padStart(2, '0');
 
   label.textContent = stop[state.language];
 
@@ -328,9 +344,17 @@ document.querySelectorAll('[data-duration]').forEach((button) => {
 document.querySelector('#plan-form')
   .addEventListener('submit', (event) => {
     event.preventDefault();
+    state.search = '';
+    document.querySelector('#stop-search').value = '';
     render();
     showPage('preparation');
   });
+
+// Search event listener
+document.querySelector('#stop-search').addEventListener('input', (event) => {
+  state.search = event.target.value;
+  render();
+});
 
 // INITIALIZE
 render();
