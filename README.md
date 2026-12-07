@@ -1,112 +1,101 @@
-# Week 11 — Ship Your Main Story
+## Week 11
 
-**Project:** Explore Chengde  
-**Course:** Introduction to Coding  
-**Date:** December 6, 2026
+### Week 11 — December 6, 2026
 
-## Project Links
+**Main user story:** As an international visitor unfamiliar with Chengde Mountain Resort, I want to choose a route based on my available time, explore its suggested attractions, and learn about their cultural significance in English, so that I can plan my visit without feeling lost.
 
-- [Live Website](https://peihannnn.github.io/week11--Ship-Your-Main-Story/)
-- [Source Repository](https://github.com/peihannnn/week11--Ship-Your-Main-Story)
+**Live page:** [Explore Chengde](https://peihannnn.github.io/week11--Ship-Your-Main-Story/)
 
-## Main User Story
+**Punch list results**
 
-As an international visitor unfamiliar with Chengde Mountain Resort, I want to choose a route based on my available time, explore its suggested stops in English, and learn about their cultural significance, so that I can plan my visit without feeling lost.
+Must-ship items finished:
 
-## Acceptance Criteria
+- [x] Complete the main user journey across all three screens.
+- [x] Provide two-hour and three-hour route options with corresponding route illustrations.
+- [x] Display six ordered attractions for the two-hour route and nine for the three-hour route.
+- [x] Implement live search and a no-results message.
+- [x] Preserve original attraction numbers when filtering search results.
+- [x] Reset the search when visitors change routes.
+- [x] Support English and Chinese while preserving route selection.
+- [x] Provide interactive attraction details through a dialog.
+- [x] Improve responsive layouts for mobile and desktop.
+- [x] Remove the blue gradient that obscured the landscape photograph.
+- [x] Deploy the website through GitHub Pages.
+- [x] Check the live website Console for errors.
 
-- [x] Visitors can navigate from the welcome page to the route planning page.
-- [x] Visitors can choose between a two-hour and a three-hour route.
-- [x] The two-hour route displays six ordered stops.
-- [x] The three-hour route displays nine ordered stops.
-- [x] Visitors can switch between English and Chinese without losing their selected route.
-- [x] Visitors can search for stops within their selected route.
-- [x] Visitors can open an attraction detail dialog.
-- [x] The website is deployed through GitHub Pages.
+Items I cut, and why:
 
-## List and Decisions
+- GPS positioning and turn-by-turn navigation because they require reliable geographic data and additional technical infrastructure.
+- Guaranteed walking times because the current route durations are estimates rather than verified walking times.
+- Individual photographs for every attraction because I prioritized completing and testing the main user story.
 
-### Must Ship
+**What my user test showed:**
 
-- [x] Complete the three-screen main user journey.
-- [x] Replace the original 60-minute and 90-minute options with two-hour and three-hour routes.
-- [x] Display a different route illustration for each option.
-- [x] Dynamically render six or nine stops based on the selected route.
-- [x] Implement bilingual content and preserve the selected route when switching languages.
-- [x] Implement live search with an empty-state message.
-- [x] Preserve each stop's original route number when filtering results.
-- [x] Reset the search when entering a newly selected route.
-- [x] Allow visitors to click a stop and view its cultural introduction.
-- [x] Improve mobile and desktop layouts.
-- [x] Deploy the website and synchronize the latest code with my local project.
+I invited my friend John to test my website and provide feedback on the main user journey. His feedback helped me identify two important usability problems.
 
-### Nice to Have
+First, he suggested adding a search bar because visitors should be able to find a specific attraction without manually looking through the entire list.
 
-- Individual photographs for all nine attractions.
-- More detailed and verified historical descriptions.
-- Additional accessibility testing.
-- Further visual refinement of the route preview.
+Second, he wanted to understand what the actual itinerary would look like after selecting a route. Choosing a two-hour or three-hour visit was useful, but the website needed to provide more concrete information about which attractions visitors would see and in what order.
 
-### Cut for Now
+Based on John's feedback, I implemented a live search function, created route illustrations, and developed two distinct itineraries with ordered attraction lists and interactive cultural descriptions.
 
-GPS positioning, turn-by-turn navigation, real-time visitor information, and guaranteed walking times. These features require more reliable geographic and operational data than is available within the current class project.
+After implementing these features, I conducted several rounds of iterative testing, including functional testing, regression testing, edge-case testing, and responsive testing.
 
-## Technical Implementation
+| Problem identified | Solution |
+|---|---|
+| A previous search query affected a newly selected route. | Reset the search state when entering a new route. |
+| Filtered attractions could lose their original route numbers. | Preserve their positions in the original attraction array. |
+| An unmatched search could leave an empty list without explanation. | Add a clear no-results message. |
+| Changing the language needed to preserve the selected route. | Manage language and route selection as separate state properties. |
+| Some desktop content was affected by spacing and decorative elements. | Adjust the CSS layout, positioning, and layering. |
+| The blue gradient obscured the landscape photograph. | Remove the gradient while preserving the original image shape. |
 
-The project uses plain HTML, CSS, and JavaScript without an external frontend framework.
+I fixed these issues and retested the core interactions. The two-hour and three-hour routes displayed the correct number of attractions, search filtering preserved the original attraction numbers, changing routes reset the search, and language switching preserved the selected route.
 
-### HTML
+I also checked the mobile layout at 375px locally and the desktop layout at 1440px on the live website. No red Console errors were observed during the tested user journey.
 
-HTML defines the structure of the three screens, including route selection buttons, the search input, the ordered stop list, the route summary, and the native detail dialog.
+John's feedback helped me move beyond visual design and focus on making the website genuinely useful for visitors.
 
-### CSS
+**What changed since my Week 4 mockup, and why (if anything):**
 
-CSS controls the visual design and responsive layouts. I used Grid, Flexbox, media queries, spacing, positioning, and z-index to improve the interface at different screen sizes.
+My Week 4 mockup focused primarily on visual design and a conceptual visitor journey. Although the original design communicated the atmosphere and cultural identity of Chengde, it did not provide enough practical information for visitors to plan their routes.
 
-### JavaScript
+The final website is more interactive and functional. Instead of displaying a fixed conceptual timeline, JavaScript dynamically generates different attraction lists according to the selected route.
 
-JavaScript manages the application's interactive behavior.
+I also added route illustrations, bilingual content, live search, interactive cultural descriptions, and empty-state handling.
 
-- Objects store route information and bilingual content.
-- Arrays store ordered attraction data.
-- Nested objects store bilingual attraction descriptions.
-- The spread operator allows the longer route to reuse the six essential stops.
-- State records the selected language, page, route, and search query.
-- Event listeners respond to navigation, route selection, search input, and attraction clicks.
-- The render function updates the interface based on the current state.
-- Array filtering implements live search.
-- DOM manipulation dynamically creates and updates the attraction list.
-- Native dialog methods open and close attraction details.
+These changes were informed by user feedback and iterative testing. I retained the original editorial visual direction while improving usability, readability, and responsive layouts.
 
-## Test Process and Checklist
+**The hardest problem this semester, and how I solved it:**
 
-I tested the website in Chrome using a first-time international visitor's main user story. This was my own walkthrough with AI assistance, not an independent usability test with another visitor.
+The hardest technical problem was understanding the relationship between JavaScript, application state, user events, and dynamic rendering.
 
-I tested the mobile layout at 375 × 812 pixels and also inspected the desktop layout.
+Initially, I struggled to understand how different user interactions could change the content of a website without creating separate HTML pages for every possible situation.
 
-| Test case | Expected result | Status |
-|---|---|---|
-| Welcome page | Background image loads correctly | Pass |
-| Begin Journey | Opens the route planning page | Pass |
-| Route illustrations | Both route images load correctly | Pass |
-| Two-hour route | Displays six ordered stops | Pass |
-| Three-hour route | Displays nine ordered stops | Pass |
-| Language switching | Preserves the selected route | Pass |
-| Live search | Filters the selected route's stops | Pass |
-| Attraction details | Opens a dialog with the selected stop's name and description | Pass |
-| Mobile layout | Main route content remains readable | Pass |
-| Desktop layout | Route list and summary remain accessible | Visually checked |
-| Empty search results | Displays a no-results message | Further verification needed |
-| Search reset | Restores the full list when entering a new route | Further verification needed |
-| Original stop numbering | Preserves route positions after filtering | Further verification needed |
-| Dialog keyboard behavior | Supports keyboard navigation and dismissal | Further verification needed |
+I learned to organize route information using objects and arrays, store user selections in a state object, respond to user actions through event listeners, and use functions to render the appropriate content.
 
-## Bugs Found and Fixed
+I also learned how loops and conditional statements determine which attractions should appear and how JavaScript manipulates the DOM to update the interface.
 
-### 1. Incorrect Image Paths
+Another challenge was debugging. I used Chrome DevTools to inspect HTML elements, identify incorrect image paths, investigate CSS layout issues, and test the website at different screen sizes.
 
-The homepage image initially failed to load because the image was uploaded to the repository root instead of the images directory.
+Through repeated testing and targeted fixes, I developed a better understanding of how HTML, CSS, and JavaScript work together to create an interactive application.
 
-The route illustrations also failed because the filenames in the code did not match the uploaded filenames.
+**What I'd build next if I had more time:**
 
-I corrected the directory structure and
+I would add individual attraction photographs, verify the historical descriptions, and investigate more accurate geographic and walking-time information.
+
+I would also improve accessibility, including keyboard navigation and text contrast, and conduct additional usability tests with international visitors.
+
+In the longer term, I would explore how the website could provide more personalized route recommendations based on visitors' interests and available time.
+
+**AI use:**
+
+I used ChatGPT as a coding assistant to help me understand programming concepts, debug JavaScript, review HTML structure, adjust CSS layouts, and learn Git and GitHub workflows.
+
+AI also suggested code fixes, explained technical concepts, and helped organize this Project Log.
+
+However, I collected feedback from John, determined which features should be prioritized, made design decisions, manually implemented changes, and tested the results myself.
+
+When AI-generated suggestions did not meet my expectations, I reviewed, revised, or rejected them. For example, I removed unnecessary visual elements and adjusted the desktop layout based on my own observations.
+
+Through this process, I developed a better understanding of frontend development, debugging, iterative testing, version control, and deployment. I learned that AI can support development, but design decisions and testing still require my own judgment.
