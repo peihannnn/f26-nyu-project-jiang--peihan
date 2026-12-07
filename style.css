@@ -526,6 +526,31 @@ button { font: inherit; }
   opacity: .28;
 }
 
+.stop-search {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid #d8cdb5;
+  border-radius: 8px;
+  background: #faf7ef;
+  color: #194a43;
+  font: inherit;
+  font-size: .9rem;
+}
+
+.stop-search:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#no-results {
+  margin: 16px 0;
+  color: #f4efe3;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
 .prototype-label {
   display: inline-block;
   margin: 0;
