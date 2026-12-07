@@ -87,12 +87,12 @@
         
         
         
-    <section class="route-flow" aria-labelledby="prototype-label">
-       <p class="prototype-label" id="prototype-label" data-copy="preparation.prototype"></p>
-       <input type="search" id="stop-search" class="stop-search" placeholder="Search stops..." aria-label="Search stops">
-       <p id="no-results" hidden>No matching stops found.</p>
-       <ol id="route-steps"></ol>
-   </section>
+        <section class="route-flow" aria-labelledby="prototype-label">
+           <p class="prototype-label" id="prototype-label" data-copy="preparation.prototype"></p>
+           <input type="search" id="stop-search" class="stop-search" placeholder="Search stops..." aria-label="Search stops">
+           <p id="no-results" hidden>No matching stops found.</p>
+           <ol id="route-steps"></ol>
+       </section>
 
         
         <aside class="preference-summary" id="preference-summary">
@@ -100,7 +100,13 @@
           <dl><div><dt data-copy="preparation.duration"></dt><dd id="summary-duration"></dd></div></dl>
         </aside>
       </section>
-
+      
+      <dialog id="stop-dialog" class="stop-dialog" aria-labelledby="detail-title">
+        <button type="button" id="close-dialog" aria-label="Close">×</button>
+        <img id="detail-image" alt="" hidden>
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+      </dialog>
     </main>
   </div>
   <script src="./script.js" defer></script>
