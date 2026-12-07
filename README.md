@@ -1,86 +1,112 @@
-# week11--Ship-Your-Main-Story
-Explore Chengde
-Week 11 — December 5, 2026
-Main user story: As an international visitor unfamiliar with Chengde Mountain Resort, I want to choose a route based on my available time and inspect its stops in English, so that I can plan a visit without feeling lost.
+# Week 11 — Ship Your Main Story
 
-**Repository:** [Explore Chengde source](https://github.com/peihannnn/week11--Ship-Your-Main-Story)
+**Project:** Explore Chengde  
+**Course:** Introduction to Coding  
+**Date:** December 6, 2026
 
-List and decisions
-- [x] Make the 2-hour route show six ordered stops and the 3-hour route show nine, without duplicate cards when switching back and forth.
-- [x] Keep the route search, no-results message, card details, and English/Chinese copy usable within the main story.
-- [x] Clear a previous search when the visitor changes route duration. Testing found that searching for Wenjin Pavilion on the 3-hour route, then selecting 2 hours, otherwise made the new route appear empty.
-- [x] Show each stop's route number once in both languages. Testing found labels such as 第1 01 in Chinese; the revised labels use 第01站 and retain the stop's original route position after filtering.
-- [x] Give the “Suggested stops” label a dark color against the light route page; it was difficult to read at both tested widths.
-- [x] Make route cards fill their grid cells consistently. The revised cards use equal-height rows on desktop, keep long titles inside the card, and align the “Tap to read more” prompt across each row.
-- Cut: GPS positioning, turn-by-turn directions, and guaranteed walking times. This prototype presents suggested stops; those features require reliable location and route data beyond this class build.
-Test process and checklist
-I tested the local page in Chrome as a first-time visitor. This is my own walkthrough with AI assistance, not an observed test with an independent classmate or visitor. The initial walkthrough found the issues above; I changed the state handler, stop-number rendering, label contrast, and responsive card layout in response. I then reloaded the page and repeated the affected route flows. A separate user test and its observations still need to be recorded if required by Activity 11.
-- [x] Welcome → Plan Your Visit → Route Preview works in English.
-- [x] Default 2-hour route displays six distinct stops; selecting 3 hours displays nine.
-- [x] A stop card expands to show its longer historical note.
-- [x] Search for Lake filters the 2-hour cards; an unmatched query shows the no-results message; clearing it restores the cards.
-- [x] Chinese interface and search for 文津阁 work; switching back to English keeps the matching stop visible.
-- [x] After the fix, search for 文津阁 on 3 hours, return to planning, select 2 hours, and confirm search is cleared and six stops appear.
-- [x] After the fix, confirm Chinese labels read 第01站 through 第09站, and a filtered 文津阁 result keeps its original 第09站 number.
-- [x] After the fix, inspect the “Suggested stops” label on the desktop route view; it now appears in high-contrast dark blue.
-- [x] After the fix, confirm desktop route cards have consistent heights and aligned prompts, and that a card still expands to reveal its complete historical note.
-- [x] Repeat the post-fix visual check at a 375px mobile viewport.
-- [x] Initial visual check at 375px and 1440px showed intentional layouts and loaded visible stop photos.
-- [x] Initial Chrome Console showed zero messages after the main walkthrough.
-- [x] Retest the updated route interactions in Chrome after restarting the local server.
-- [x] Repeat the post-fix Chrome Console check.
-- [x] Publish the page on GitHub Pages, then repeat the main story from its public URL in a signed-out browser.
-Reflection
-What changed since the Week 4 mockup: The current route preview uses actual stop cards, search, expandable descriptions, and a no-results state instead of the mockup's three-step conceptual timeline. The 2-hour and 3-hour choices now lead to different ordered lists. These changes make the visitor's route decision concrete.
+## Project Links
 
-Hardest problem: Keeping duration, search, language, and rendered cards consistent. The first pass preserved a search across route changes, which hid every stop in the shorter route. I reset search only when the selected duration changes, and keep the source route index for numbering while filtering.
+- [Live Website](https://peihannnn.github.io/week11--Ship-Your-Main-Story/)
+- [Source Repository](https://github.com/peihannnn/week11--Ship-Your-Main-Story)
 
-What I would build next: Test the route with an independent first-time visitor, verify the route order and estimated times on site, then consider a real map and accessibility information.
+## Main User Story
 
-AI use: AI assisted with code, browser walkthroughs, identifying the three issues, and drafting this log. I chose the visitor story and scope, reviewed the changes, and am responsible for confirming the final behavior before submission.
-Week 10 — November 17, 2026
-Event Plan
-- User story: As a first-time visitor who is lost, I want to search for a stop by name or description so that I can find the place I need.
-- The event: The input event on the route search box fits because visitors can type or erase words as they look for a place.
-- State: searchText remembers the current search. It starts as an empty string and is new for Week 10.
-- My function: matchesSearch(stop) answers whether a stop's name or description contains the search text. It takes one stop and returns true or false.
-What changed: Planned a live search for the route stop cards.
-Why redraw on every event: The input event updates searchText, then render() redraws the cards from the latest state. This keeps the list and its no-results message in sync with what the visitor typed.
-What was hard, and what I tried:
-What happened when I tried to break it:
-What I learned or changed my mind about:
-Question for Joey:
-Next week's goal:
-AI use: AI helped draft this plan and the first version of the search code. I will review the code, try the search myself, and write down what I observe.
+As an international visitor unfamiliar with Chengde Mountain Resort, I want to choose a route based on my available time, explore its suggested stops in English, and learn about their cultural significance, so that I can plan my visit without feeling lost.
 
-Explore Chengde is a bilingual guide prototype for visitors to Chengde Mountain Resort. It is built with semantic HTML, CSS, and vanilla JavaScript.
-Features
-- English and Chinese language switching
-- Welcome, visit-planning, and route-preview screens
-- Two suggested route lengths: 2 hours and 3 hours (2 hours is selected by default)
-- Stop-by-stop route cards with English names, short descriptions, and photos
-- Route selection is stored in the selectedDuration variable and the page is drawn by render()
-- Responsive mobile and desktop layouts
-Route plan
-The 2-hour route includes Lizheng Gate, Danbo Jingcheng Hall, Yanbo Zhishuang Hall, Wanhe Songfeng Hall, Yanxun Pavilion, and Yanyu Tower. The 3-hour route adds Jinshan Island, Rehe Spring, and Wenjin Pavilion.
+## Acceptance Criteria
 
-These are prototype estimates to help visitors preview a shorter visit. The official resort route information recommends more time for a full visit, and walking time, queues, and time at each stop can change the actual duration. Check the official route guide before visiting.
-Photo sources
-The stop-card photos come from the scenic area's official galleries. The images are remotely hosted by the official site; an internet connection is needed to display them. Select a card to expand its additional description in the page without opening an external site.
-- Lizheng Gate
-- Danbo Jingcheng Hall
-- Yanbo Zhishuang Hall
-- Wanhe Songfeng Hall
-- Yanxun Pavilion
-- Yanyu Tower
-- Jinshan Island
-- Rehe Spring
-- Wenjin Pavilion
-Project structure
-index.html   Page structure and accessible content
-style.css    Layout, typography, responsive design, and visual styling
-script.js    Route data, language switching, navigation, and page rendering
-images/      Existing project photography
-references/  Original design reference
-Run locally
-Open index.html in a browser, or serve the folder with a simple local web server. The photo cards need an internet connection.
+- [x] Visitors can navigate from the welcome page to the route planning page.
+- [x] Visitors can choose between a two-hour and a three-hour route.
+- [x] The two-hour route displays six ordered stops.
+- [x] The three-hour route displays nine ordered stops.
+- [x] Visitors can switch between English and Chinese without losing their selected route.
+- [x] Visitors can search for stops within their selected route.
+- [x] Visitors can open an attraction detail dialog.
+- [x] The website is deployed through GitHub Pages.
+
+## List and Decisions
+
+### Must Ship
+
+- [x] Complete the three-screen main user journey.
+- [x] Replace the original 60-minute and 90-minute options with two-hour and three-hour routes.
+- [x] Display a different route illustration for each option.
+- [x] Dynamically render six or nine stops based on the selected route.
+- [x] Implement bilingual content and preserve the selected route when switching languages.
+- [x] Implement live search with an empty-state message.
+- [x] Preserve each stop's original route number when filtering results.
+- [x] Reset the search when entering a newly selected route.
+- [x] Allow visitors to click a stop and view its cultural introduction.
+- [x] Improve mobile and desktop layouts.
+- [x] Deploy the website and synchronize the latest code with my local project.
+
+### Nice to Have
+
+- Individual photographs for all nine attractions.
+- More detailed and verified historical descriptions.
+- Additional accessibility testing.
+- Further visual refinement of the route preview.
+
+### Cut for Now
+
+GPS positioning, turn-by-turn navigation, real-time visitor information, and guaranteed walking times. These features require more reliable geographic and operational data than is available within the current class project.
+
+## Technical Implementation
+
+The project uses plain HTML, CSS, and JavaScript without an external frontend framework.
+
+### HTML
+
+HTML defines the structure of the three screens, including route selection buttons, the search input, the ordered stop list, the route summary, and the native detail dialog.
+
+### CSS
+
+CSS controls the visual design and responsive layouts. I used Grid, Flexbox, media queries, spacing, positioning, and z-index to improve the interface at different screen sizes.
+
+### JavaScript
+
+JavaScript manages the application's interactive behavior.
+
+- Objects store route information and bilingual content.
+- Arrays store ordered attraction data.
+- Nested objects store bilingual attraction descriptions.
+- The spread operator allows the longer route to reuse the six essential stops.
+- State records the selected language, page, route, and search query.
+- Event listeners respond to navigation, route selection, search input, and attraction clicks.
+- The render function updates the interface based on the current state.
+- Array filtering implements live search.
+- DOM manipulation dynamically creates and updates the attraction list.
+- Native dialog methods open and close attraction details.
+
+## Test Process and Checklist
+
+I tested the website in Chrome using a first-time international visitor's main user story. This was my own walkthrough with AI assistance, not an independent usability test with another visitor.
+
+I tested the mobile layout at 375 × 812 pixels and also inspected the desktop layout.
+
+| Test case | Expected result | Status |
+|---|---|---|
+| Welcome page | Background image loads correctly | Pass |
+| Begin Journey | Opens the route planning page | Pass |
+| Route illustrations | Both route images load correctly | Pass |
+| Two-hour route | Displays six ordered stops | Pass |
+| Three-hour route | Displays nine ordered stops | Pass |
+| Language switching | Preserves the selected route | Pass |
+| Live search | Filters the selected route's stops | Pass |
+| Attraction details | Opens a dialog with the selected stop's name and description | Pass |
+| Mobile layout | Main route content remains readable | Pass |
+| Desktop layout | Route list and summary remain accessible | Visually checked |
+| Empty search results | Displays a no-results message | Further verification needed |
+| Search reset | Restores the full list when entering a new route | Further verification needed |
+| Original stop numbering | Preserves route positions after filtering | Further verification needed |
+| Dialog keyboard behavior | Supports keyboard navigation and dismissal | Further verification needed |
+
+## Bugs Found and Fixed
+
+### 1. Incorrect Image Paths
+
+The homepage image initially failed to load because the image was uploaded to the repository root instead of the images directory.
+
+The route illustrations also failed because the filenames in the code did not match the uploaded filenames.
+
+I corrected the directory structure and
