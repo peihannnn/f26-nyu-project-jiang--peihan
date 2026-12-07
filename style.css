@@ -503,16 +503,15 @@ button { font: inherit; }
 }
 
 .route-flow {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: clamp(280px, 34vh, 310px);
-  left: -42px;
-  width: 268px;
-  height: clamp(370px, 46vh, 410px);
-  border-radius: 0 57% 43% 0 / 0 33% 67% 0;
-  padding: 48px 25px 34px 69px;
-  overflow: hidden;
-  background: radial-gradient(circle at 75% 26%, rgb(28 100 151 / 48%), transparent 38%), linear-gradient(155deg, var(--navy-light), var(--navy) 68%);
+  width: 85%;
+  height: auto;
+  margin: 30px auto 110px;
+  border-radius: 20px;
+  padding: 24px;
+  overflow: visible;
+  background: #194a43;
   color: #fff;
   font-family: Georgia, 'Times New Roman', serif;
 }
@@ -562,7 +561,7 @@ button { font: inherit; }
   grid-template-columns: 24px 1fr;
   align-items: center;
   gap: 13px;
-  min-height: 82px;
+  min-height: 44px;
   font-size: clamp(.87rem, 3.6vw, 1.02rem);
   line-height: 1.18;
 }
@@ -586,11 +585,10 @@ button { font: inherit; }
 .route-flow li:first-child .route-step-number { border-color: var(--gold); background: var(--gold); color: #111214; }
 
 .preference-summary {
-  position: absolute;
+  position: relative;
   z-index: 6;
-  right: 7.5%;
-  bottom: clamp(20px, 3.1vh, 31px);
-  left: 7.5%;
+  width: 85%;
+  margin: 20px auto 30px;
   border-radius: 16px;
   padding: 14px 18px 15px;
   background: rgb(244 239 227 / 94%);
@@ -637,10 +635,9 @@ button { font: inherit; }
   .route-preview-heading h1 { margin-top: 6px; font-size: 2.2rem; }
   .route-preview-heading > p:last-child { margin-top: 5px; }
   .route-photo { top: 195px; }
-  .route-flow { top: 245px; width: 252px; height: 330px; padding-top: 35px; padding-left: 63px; }
+  .route-flow { width: 85%; height: auto; padding: 20px; }
   .route-flow ol { margin-top: 17px; }
-  .route-flow li { min-height: 68px; }
-  .preference-summary { bottom: 16px; }
+  .route-flow li { min-height: 44px; }
 }
 
 /* Desktop layout: expands the mobile experience into a 1440px editorial frame. */
@@ -777,16 +774,13 @@ button { font: inherit; }
   .route-photo { top: 0; right: 0; bottom: 0; left: 49%; background-position: 50% 54%; }
   .preparation-shape { top: -125px; right: -70px; width: 380px; height: 300px; }
 
-  .route-flow {
-    top: auto;
-    bottom: 2%;
-    left: 5.5%;
-    width: min(36%, 460px);
-    height: clamp(330px, 46vh, 420px);
-    border-radius: 44% 56% 46% 54% / 18% 24% 76% 82%;
-    padding: 34px 38px 24px;
+ .route-flow {
+  width: 38%;
+  height: auto;
+  margin: 30px 0 110px 6%;
+  border-radius: 20px;
+  padding: 28px;
   }
-
   .route-flow ol {
     margin: 14px 0 0 18px;
   }
@@ -797,19 +791,17 @@ button { font: inherit; }
     display: grid;
     grid-template-columns: 24px 1fr;
     gap: 16px;
-    min-height: 68px;
+    min-height: 44px;
     padding-right: 0;
     font-size: 1rem;
   }
   .route-step-number { margin-bottom: 0; }
 
   .preference-summary {
-    right: 5.5%;
-    bottom: 6%;
-    left: auto;
-    width: min(26%, 340px);
-    padding: 22px 26px 24px;
-  }
+  width: 38%;
+  margin: 20px 0 30px 6%;
+  padding: 22px 26px 24px;
+ }
 
   .preference-summary > p { margin-bottom: 15px; }
   .preference-summary dt { font-size: .78rem; }
