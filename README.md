@@ -4,7 +4,7 @@
 
 **Main user story:** As an international visitor unfamiliar with Chengde Mountain Resort, I want to choose a route based on my available time, explore its suggested attractions, and learn about their cultural significance in English, so that I can plan my visit without feeling lost.
 
-**Live page:** [Explore Chengde](https://peihannnn.github.io/week11--Ship-Your-Main-Story/)
+**Live page:** [Explore Chengde]([https://peihannnn.github.io/f26-nyu-project-jiang--peihan/])
 
 **Punch list results**
 
