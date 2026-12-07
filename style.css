@@ -791,8 +791,8 @@ button { font: inherit; }
   .plan-gold-line { right: 0; left: auto; width: 48%; }
 
   /* Route preview: story steps anchor the left while the destination image fills the right. */
-  .route-preview-heading { width: 43%; padding: clamp(66px, 9vh, 104px) 0 0 6%; }
-  .route-preview-heading h1 { font-size: clamp(4.4rem, 5.9vw, 5.9rem); }
+  .route-preview-heading { width: 43%; padding: 28px 0 0 6%; }
+  .route-preview-heading h1 { font-size: clamp(2.4rem, 3.2vw, 3.4rem); }
   .route-preview-heading > p:last-child { max-width: 470px; margin-top: 16px; font-size: 1.08rem; }
   .preparation-page--zh .route-preview-heading h1 { font-size: clamp(4rem, 5.2vw, 5.2rem); }
 
@@ -802,23 +802,22 @@ button { font: inherit; }
  .route-flow {
   width: 38%;
   height: auto;
-  margin: 30px 0 110px 6%;
+  margin: 20px 0 20px 6%;
   border-radius: 20px;
-  padding: 28px;
+  padding: 20px;
   }
   .route-flow ol {
     margin: 14px 0 0 18px;
   }
 
   .route-flow ol::before { top: 13px; right: auto; bottom: 13px; left: 11px; width: 1px; height: auto; }
-  .route-flow li {
-    /* Grid aligns each desktop route marker with its step text. */
-    display: grid;
-    grid-template-columns: 24px 1fr;
-    gap: 16px;
-    min-height: 44px;
-    padding-right: 0;
-    font-size: 1rem;
+ .route-flow li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  min-height: 36px;
+  padding-right: 0;
+  font-size: .95rem;
   }
   .route-step-number { margin-bottom: 0; }
 
