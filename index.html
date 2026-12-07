@@ -85,10 +85,14 @@
 
         <div class="route-photo" role="img" data-photo></div>
         
+        
+        <section class="route-flow" aria-labelledby="prototype-label">
+        <p class="prototype-label" id="prototype-label" data-copy="preparation.prototype"></p>
         <input type="search" id="stop-search" class="stop-search" placeholder="Search stops..." aria-label="Search stops">
         <p id="no-results" hidden>No matching stops found.</p>
-        <section class="route-flow" aria-labelledby="prototype-label"><p class="prototype-label" id="prototype-label" data-copy="preparation.prototype"></p><ol id="route-steps"></ol></section>
-
+        <ol id="route-steps"></ol>
+        </section>
+        
         <aside class="preference-summary" id="preference-summary">
           <p data-copy="preparation.preferences"></p>
           <dl><div><dt data-copy="preparation.duration"></dt><dd id="summary-duration"></dd></div></dl>
