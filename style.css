@@ -359,7 +359,7 @@ button { font: inherit; }
   height: clamp(58px, 8.2vh, 76px);
   margin-top: clamp(15px, 2.1vh, 21px);
   background:
-    linear-gradient(90deg, var(--navy) 0 47%, rgb(6 59 105 / 24%) 73%, transparent 100%),
+    linear-gradient(90deg, rgb(6 59 105 / 65%) 0%, rgb(6 59 105 / 15%) 25%, transparent 55%),
     url('./images/264.JPG') 50% 43% / cover no-repeat;
   clip-path: polygon(0 67%, 9% 42%, 21% 20%, 36% 7%, 53% 5%, 71% 18%, 87% 40%, 100% 58%, 100% 100%, 0 100%);
 }
