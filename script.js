@@ -88,16 +88,35 @@ const copy = {
 };
 
 // ROUTE DATA
+
+const essentialStops = [
+  { en: 'Lizheng Gate', zh: '丽正门' },
+  { en: 'Danbo Jingcheng', zh: '澹泊敬诚' },
+  { en: 'Yanbo Zhishuang', zh: '烟波致爽' },
+  { en: 'Wanhe Songfeng', zh: '万壑松风' },
+  { en: 'Yanxun Pavilion', zh: '延薰山馆' },
+  { en: 'Yanyu Tower', zh: '烟雨楼' },
+];
+
+const extendedStops = [
+  ...essentialStops,
+  { en: 'Jinshan Island', zh: '金山岛' },
+  { en: 'Rehe Spring', zh: '热河泉' },
+  { en: 'Wenjin Pavilion', zh: '文津阁' },
+];
+
 const routes = {
   60: {
     hours: 2,
-    stops: 6,
+    stops: essentialStops.length,
     image: './images/route2h.png',
+    attractions: essentialStops,
   },
   90: {
     hours: 3,
-    stops: 9,
+    stops: extendedStops.length,
     image: './images/route3h.png',
+    attractions: extendedStops,
   },
 };
 
@@ -248,24 +267,25 @@ function render() {
   updateRouteCards();
 
   // Update route preview.
-  const routeSteps = document.querySelector('#route-steps');
+ 
+const routeSteps = document.querySelector('#route-steps');
+routeSteps.replaceChildren();
 
-  routeSteps.replaceChildren();
+routes[state.duration].attractions.forEach((stop, index) => {
+  const item = document.createElement('li');
+  const number = document.createElement('span');
+  const label = document.createElement('span');
 
-  content.preparation.steps.forEach((step, index) => {
-    const item = document.createElement('li');
-    const number = document.createElement('span');
-    const label = document.createElement('span');
+  number.className = 'route-step-number';
+  number.setAttribute('aria-hidden', 'true');
+  number.textContent = String(index + 1).padStart(2, '0');
 
-    number.className = 'route-step-number';
-    number.setAttribute('aria-hidden', 'true');
-    number.textContent = `0${index + 1}`;
+  label.textContent = stop[state.language];
 
-    label.textContent = step;
+  item.append(number, label);
+  routeSteps.append(item);
+});
 
-    item.append(number, label);
-    routeSteps.append(item);
-  });
 
   const selectedRoute = routes[state.duration];
 
