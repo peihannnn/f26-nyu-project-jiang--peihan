@@ -93,21 +93,77 @@ const copy = {
 
 // ROUTE DATA
 
+
 const essentialStops = [
-  { en: 'Lizheng Gate', zh: '丽正门' },
-  { en: 'Danbo Jingcheng', zh: '澹泊敬诚' },
-  { en: 'Yanbo Zhishuang', zh: '烟波致爽' },
-  { en: 'Wanhe Songfeng', zh: '万壑松风' },
-  { en: 'Yanxun Pavilion', zh: '延薰山馆' },
-  { en: 'Yanyu Tower', zh: '烟雨楼' },
+  {
+    en: 'Lizheng Gate', zh: '丽正门',
+    description: {
+      en: 'The main entrance to the Mountain Resort and the beginning of the imperial palace route.',
+      zh: '避暑山庄的正门，也是宫殿区游览路线的起点。'
+    }
+  },
+  {
+    en: 'Danbo Jingcheng', zh: '澹泊敬诚',
+    description: {
+      en: 'An imperial ceremonial hall reflecting the restrained architectural style of the palace.',
+      zh: '清代皇家举行重要典礼的殿堂，体现了宫殿建筑质朴典雅的风格。'
+    }
+  },
+  {
+    en: 'Yanbo Zhishuang', zh: '烟波致爽',
+    description: {
+      en: 'An imperial residential hall within the palace complex.',
+      zh: '位于宫殿区内，是清代皇帝的寝宫。'
+    }
+  },
+  {
+    en: 'Wanhe Songfeng', zh: '万壑松风',
+    description: {
+      en: 'A scenic architectural complex inspired by the natural landscape and the sound of pine trees.',
+      zh: '以自然山林和松涛意境为特色的建筑景观。'
+    }
+  },
+  {
+    en: 'Yanxun Pavilion', zh: '延薰山馆',
+    description: {
+      en: 'A historic building within the imperial garden landscape.',
+      zh: '避暑山庄皇家园林中的历史建筑。'
+    }
+  },
+  {
+    en: 'Yanyu Tower', zh: '烟雨楼',
+    description: {
+      en: 'A lakeside building inspired by the garden architecture of southern China.',
+      zh: '借鉴江南园林建筑风格的湖区景观建筑。'
+    }
+  },
 ];
 
 const extendedStops = [
   ...essentialStops,
-  { en: 'Jinshan Island', zh: '金山岛' },
-  { en: 'Rehe Spring', zh: '热河泉' },
-  { en: 'Wenjin Pavilion', zh: '文津阁' },
+  {
+    en: 'Jinshan Island', zh: '金山岛',
+    description: {
+      en: 'An island landscape combining traditional architecture with lake scenery.',
+      zh: '融合传统建筑与湖泊景观的岛屿景点。'
+    }
+  },
+  {
+    en: 'Rehe Spring', zh: '热河泉',
+    description: {
+      en: 'A natural spring within the Mountain Resort, closely associated with the name Rehe.',
+      zh: '避暑山庄内的天然泉水，与热河这一历史地名密切相关。'
+    }
+  },
+  {
+    en: 'Wenjin Pavilion', zh: '文津阁',
+    description: {
+      en: 'A historic imperial library associated with the Siku Quanshu collection.',
+      zh: '清代皇家藏书楼，与《四库全书》的收藏密切相关。'
+    }
+  },
 ];
+
 
 const routes = {
   60: {
@@ -198,6 +254,13 @@ function updateRouteCards() {
   });
 }
 
+function openStopDetail(stop) {
+  const dialog = document.querySelector('#stop-dialog');
+  document.querySelector('#detail-title').textContent = stop[state.language];
+  document.querySelector('#detail-description').textContent = stop.description[state.language];
+  document.querySelector('#close-dialog').setAttribute('aria-label', state.language === 'en' ? 'Close' : '关闭');
+  dialog.showModal();
+}
 // RENDER UI
 function render() {
   const content = copy[state.language];
@@ -289,15 +352,22 @@ document.querySelector('#no-results').hidden = matchingStops.length !== 0;
 matchingStops.forEach((stop, index) => {
   const item = document.createElement('li');
   const number = document.createElement('span');
-  const label = document.createElement('span');
+  const label = document.createElement('button');
+  
+  label.type = 'button';
+  label.className = 'stop-detail-button';
 
   number.className = 'route-step-number';
   number.setAttribute('aria-hidden', 'true');
+  
   const originalIndex = routes[state.duration].attractions.indexOf(stop);
   number.textContent = String(originalIndex + 1).padStart(2, '0');
 
   label.textContent = stop[state.language];
-
+  label.addEventListener('click', () => {
+    openStopDetail(stop);
+  });
+  
   item.append(number, label);
   routeSteps.append(item);
 });
@@ -356,6 +426,10 @@ document.querySelector('#stop-search').addEventListener('input', (event) => {
   render();
 });
 
+// Close attraction detail dialog
+document.querySelector('#close-dialog').addEventListener('click', () => {
+  document.querySelector('#stop-dialog').close();
+});
 // INITIALIZE
 render();
 showPage('welcome');
