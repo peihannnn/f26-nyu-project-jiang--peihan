@@ -836,3 +836,70 @@ button { font: inherit; }
   .duration-options button::before,
   .continue-button svg { transition: none; }
 }
+
+/* Attraction Detail Dialog */
+
+.stop-detail-button {
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stop-detail-button:hover {
+  color: #e4a51b;
+}
+
+.stop-detail-button:focus-visible {
+  outline: 2px solid #e4a51b;
+  outline-offset: 3px;
+}
+
+.stop-dialog {
+  position: fixed;
+  width: min(90%, 460px);
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 1px solid #d8cdb5;
+  border-radius: 20px;
+  padding: 32px;
+  background: #f4efe3;
+  color: #194a43;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+}
+
+.stop-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#close-dialog {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #194a43;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+#detail-image {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+#detail-title {
+  margin: 18px 0 12px;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+#detail-description {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
