@@ -92,13 +92,12 @@ const routes = {
   60: {
     hours: 2,
     stops: 6,
-    image: './images/route-2h.png',
+    image: './images/route2h.png',
   },
-
   90: {
     hours: 3,
     stops: 9,
-    image: './images/route-3h.png',
+    image: './images/route3h.png',
   },
 };
 
